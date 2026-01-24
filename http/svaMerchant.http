@@ -1,0 +1,25 @@
+@baseUrl = http://localhost:3000
+# @baseUrl = https://stage-partner-kr-galaxia-api.dollarsmart.co
+# @baseUrl = https://partner-kr-galaxia.dollarsmartglobal.com:8354
+
+@api_prefix = /api/v1/sva-merchant
+@endpoint_url = {{baseUrl}}{{api_prefix}}
+
+@auth = Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJjb3JwSWQiOiJkc2ciLCJlbWFpbCI6ImVtYWlsIiwicm9sZSI6ImFkbWluIiwic2VjcmV0IjoiQUJDRDEyMzQiLCJpYXQiOjE2NzAzODU0NjZ9.UKXZ9VGNxlgkK0Jc-CjcOlrOMDz7Q14bXtnLCcnWvFQ
+# @auth = Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJjb3JwSWQiOiJEU0dSRkIiLCJlbWFpbCI6ImRzZ3JmYkBkb2xsYXJzbWFydC5jbyIsInJvbGUiOiJhZG1pbiIsInNlY3JldCI6ImFQeGNIbjJScDlhM0hkR0wiLCJpYXQiOjE2NTg3NDU2OTl9.LHPZUoB-D6m2VWF8-Kad7e3YW72k0Jqvgqxwv7-HknM
+
+### /sva-merchant
+POST {{endpoint_url}}/
+Content-Type: application/json
+Authorization: {{auth}}
+
+{
+  "paymentAddress": "SVA",
+  "externalReference": "20251016_003DDDDDSSSD",
+  "corpId": "NORTH",
+  "senderCountryCode": "KR",
+  "senderCurrencyCode": "KRW",
+  "senderPurposeOfRemittance": "E_COMMERCE",
+  "senderBankCode": "HANA",
+  "senderAccountName": "test north"
+}

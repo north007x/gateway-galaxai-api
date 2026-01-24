@@ -1,0 +1,53 @@
+@baseUrl = http://localhost:3000
+@api_prefix = /api/v1/client/virtualAccount
+@endpoint_url = {{baseUrl}}{{api_prefix}}
+@auth = Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJjb3JwSWQiOiJkc2ciLCJlbWFpbCI6ImVtYWlsIiwicm9sZSI6ImFkbWluIiwic2VjcmV0IjoiQUJDRDEyMzQiLCJpYXQiOjE2NzAzODU0NjZ9.UKXZ9VGNxlgkK0Jc-CjcOlrOMDz7Q14bXtnLCcnWvFQ
+
+### /api/v1/client/virtualAccount
+GET {{endpoint_url}}/
+Content-Type: application/json
+Authorization: {{auth}}
+
+{
+    "codeGroup": "VIRTUAL_ACCOUNT_TYPE"
+}
+
+### /api/v1/client/virtualAccount/list
+GET {{endpoint_url}}/list
+Content-Type: application/json
+Authorization: {{auth}}
+
+{
+}
+
+### /api/v1/client/virtualAccount
+POST {{endpoint_url}}/
+Content-Type: application/json
+Authorization: {{auth}}
+
+{
+  "partnerVirtualAccountReference": "MyVirtualAccountReference1234567007",
+  "subMerchantProfileId": "53c816ee-f63f-fb01-6cb2-97822dc0df3d",
+  "virtualAccountType": "KYC_ONE_TIME",
+  "senderProfileId": "7a470080-f49f-956f-8a3f-221727789da5",
+  "senderBankAccountId": "dd107c8b-c536-fd12-a998-f757f494bce0",
+  "beneficiaryProfileId": "53c816ee-f63f-fb01-6cb2-97822dc0df3d",
+  "purposeCode": "E_COMMERCE",
+  "senderFullname": "Chinjung"
+}
+
+
+### /api/v1/client/virtualAccount
+POST {{endpoint_url}}/
+Content-Type: application/json
+Authorization: {{auth}}
+
+{
+  "partnerVirtualAccountReference": "MyVirtualAccountReference1234567007",
+  "subMerchantProfileId": "53c816ee-f63f-fb01-6cb2-97822dc0df3d",
+  "virtualAccountType": "ONE_TIME",
+  "beneficiaryProfileId": "53c816ee-f63f-fb01-6cb2-97822dc0df3d",
+  "purposeCode": "E_COMMERCE",
+  "fixedAmount": 1,
+  "senderFullname": "Chinjung"
+}

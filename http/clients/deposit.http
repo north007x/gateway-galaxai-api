@@ -1,0 +1,21 @@
+@baseUrl = http://localhost:3000
+
+@api_prefix = /api/v1/client/deposit
+@endpoint_url = {{baseUrl}}{{api_prefix}}
+@auth = Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJjb3JwSWQiOiJkc2ciLCJlbWFpbCI6ImVtYWlsIiwicm9sZSI6ImFkbWluIiwic2VjcmV0IjoiQUJDRDEyMzQiLCJpYXQiOjE2NzAzODU0NjZ9.UKXZ9VGNxlgkK0Jc-CjcOlrOMDz7Q14bXtnLCcnWvFQ
+
+### /api/v1/client/deposit
+GET {{endpoint_url}}/
+Content-Type: application/json
+Authorization: {{auth}}
+
+{
+    "depositId": "101aeb43-d410-57e2-5a4e-3f26b82aa64e"
+}
+
+### /api/v1/client/deposit/list
+GET {{endpoint_url}}/history
+Content-Type: application/json
+Authorization: {{auth}}
+
+{}

@@ -1,0 +1,52 @@
+{
+  "name": "gateway-galaxai-api",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "engines": {
+    "node": ">=20.18.1 <21.0.0"
+  },
+  "scripts": {
+    "test": "jest",
+    "dev": "nodemon src/index.js",
+    "start": "node src/index.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/north007x/gateway-galaxai-api.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/north007x/gateway-galaxai-api/issues"
+  },
+  "homepage": "https://github.com/north007x/gateway-galaxai-api#readme",
+  "dependencies": {
+    "axios": "^1.13.2",
+    "cors": "^2.8.6",
+    "currency-codes": "^2.2.0",
+    "debug": "^4.4.3",
+    "dotenv": "^17.2.3",
+    "express": "^5.2.1",
+    "express-jwt": "^8.5.1",
+    "express-rate-limit": "^8.2.1",
+    "helmet": "^8.1.0",
+    "hpp": "^0.2.3",
+    "i18n-iso-countries": "^7.14.0",
+    "moment-timezone": "^0.6.0",
+    "mongodb": "^7.0.0",
+    "morgan": "^1.10.1",
+    "pino": "^10.3.0",
+    "pino-http": "^11.0.0",
+    "uuid": "^13.0.0",
+    "zod": "^4.3.6"
+  },
+  "devDependencies": {
+    "@types/hpp": "^0.2.7",
+    "jest": "^30.2.0",
+    "nodemon": "^3.1.11",
+    "pino-pretty": "^13.1.3"
+  }
+}

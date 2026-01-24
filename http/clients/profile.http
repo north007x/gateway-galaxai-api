@@ -1,0 +1,47 @@
+@baseUrl = http://localhost:3000
+@api_prefix = /api/v1/client/profile
+@endpoint_url = {{baseUrl}}{{api_prefix}}
+@auth = Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJjb3JwSWQiOiJkc2ciLCJlbWFpbCI6ImVtYWlsIiwicm9sZSI6ImFkbWluIiwic2VjcmV0IjoiQUJDRDEyMzQiLCJpYXQiOjE2NzAzODU0NjZ9.UKXZ9VGNxlgkK0Jc-CjcOlrOMDz7Q14bXtnLCcnWvFQ
+
+### /api/v1/client/profile
+GET {{endpoint_url}}
+Content-Type: application/json
+Authorization: {{auth}}
+
+{
+   "profileId" :"26de0735-b6e6-64ab-4e04-f5205028f1fc"
+}
+
+### /api/v1/client/profile/individual
+POST {{endpoint_url}}/individual
+Content-Type: application/json
+Authorization: {{auth}}
+
+{
+  "partnerProfileReference": "TEST_SENDER_01155",
+  "fullname": "John Doe",
+  "fullnameKo": "John Doe",
+  "givenNames": "John",
+  "lastName": "Doe",
+  "idNumber": "1234509876",
+  "idType": "PASSPORT",
+  "dateOfBirth": "1990-12-01",
+  "email": "test@test.com",
+  "bankInformation": {
+    "dateOfBirth": "901201",
+    "bankAccountNumber": "12345678900",
+    "bankCode": "SHINHAN",
+    "accountHolderName": "John Doe"
+  }
+}
+
+### /api/v1/client/profile/bank
+POST {{endpoint_url}}/bank
+Content-Type: application/json
+Authorization: {{auth}}
+
+{
+  "profileId": "fb41b0f3-75be-0e27-849b-8a0d956250a7",
+  "bankAccountNumber": "123456789001",
+  "bankCode": "SHINHAN"
+}

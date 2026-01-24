@@ -1,0 +1,56 @@
+@baseUrl = http://localhost:3000
+
+@api_prefix = /api/v1/client/payout
+@endpoint_url = {{baseUrl}}{{api_prefix}}
+@auth = Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJjb3JwSWQiOiJkc2ciLCJlbWFpbCI6ImVtYWlsIiwicm9sZSI6ImFkbWluIiwic2VjcmV0IjoiQUJDRDEyMzQiLCJpYXQiOjE2NzAzODU0NjZ9.UKXZ9VGNxlgkK0Jc-CjcOlrOMDz7Q14bXtnLCcnWvFQ
+
+### /api/v1/client/payout/accountInformation
+GET {{endpoint_url}}/accountInformation
+Content-Type: application/json
+Authorization: {{auth}}
+
+{
+    "bankCode": "IBK",
+    "bankAccountNumber": "123456789"
+}
+
+### /api/v1/client/payout
+GET {{endpoint_url}}/
+Content-Type: application/json
+Authorization: {{auth}}
+
+{
+    "payoutPartnerReference": "test123"
+}
+
+### /api/v1/client/payout/list
+GET {{endpoint_url}}/list
+Content-Type: application/json
+Authorization: {{auth}}
+
+{
+    "registrationTimestampFrom": "2025-10-01",
+    "registrationTimestampTo": "2025-10-31"
+}
+
+### /api/v1/client/payout
+POST {{endpoint_url}}/
+Content-Type: application/json
+Authorization: {{auth}}
+
+{
+  "payoutPartnerReference": "MyPayoutReference12345",
+  "merchantProfileId": "26de0735-b6e6-64ab-4e04-f5205028f1fc",
+  "amount": 900,
+  "currency": "KRW",
+  "destinationAccount": "123456789",
+  "destinationBankCode": "IBK",
+  "memo": "MyMemo",
+  "senderName": "John Doe",
+  "beneficiaryName": "John Doe",
+  "senderNationality": "US",
+  "beneficiaryNationality": "KR",
+  "senderType": "INDIVIDUAL",
+  "beneficiaryType": "COMPANY",
+  "purposeCode": "E_COMMERCE"
+}

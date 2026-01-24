@@ -1,0 +1,14 @@
+@baseUrl = http://localhost:3000
+
+@api_prefix = /api/v1/client/codes
+@endpoint_url = {{baseUrl}}{{api_prefix}}
+@auth = Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJjb3JwSWQiOiJkc2ciLCJlbWFpbCI6ImVtYWlsIiwicm9sZSI6ImFkbWluIiwic2VjcmV0IjoiQUJDRDEyMzQiLCJpYXQiOjE2NzAzODU0NjZ9.UKXZ9VGNxlgkK0Jc-CjcOlrOMDz7Q14bXtnLCcnWvFQ
+
+### /api/v1/client/codes
+GET {{endpoint_url}}/
+Content-Type: application/json
+Authorization: {{auth}}
+
+{
+    "codeGroup": "PAYOUT_STATUS"
+}

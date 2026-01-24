@@ -1,0 +1,56 @@
+@baseUrl = http://localhost:3000
+# @baseUrl = https://stage-partner-kr-galaxia-api.dollarsmart.co
+@api_prefix = /api/v1
+
+@endpoint_url = {{baseUrl}}{{api_prefix}}
+
+### /api/v1
+GET {{endpoint_url}}
+
+### /api/v1/ping
+GET {{endpoint_url}}/ping
+
+### /api/v1/callbacks
+GET {{endpoint_url}}/callbacks
+Content-Type: application/json
+
+{
+    "test": "ok"
+}
+
+### /api/v1/callbacks
+POST {{endpoint_url}}/callbacks
+Content-Type: text/plain;charset=UTF-8
+
+{
+  "notificationType": "DEPOSIT_STATUS_UPDATE",
+  "notificationId": "6b8a8df3-7fc9-b264-053b-2a1f136f589c",
+  "creationTimestamp": "2025-10-15 11:00:00",
+  "signature": "a8525384903242c5f3036a373146c5ccc022b8cba93c51c4fdfa6248deb8279c",
+  "data": {
+    "virtualAccountNumber": "814724398380588",
+    "partnerVirtualAccountReference": "ORDER_20251014_011001",
+    "depositId": "81e860b8-af0e-a1d4-0288-4bf75da47f29",
+    "depositAmount": "5544.00",
+    "memo": "dsgpay",
+    "depositingBank": "KOOKMIN",
+    "status": "AVAILABLE"
+  }
+}
+
+
+# {
+#   "notificationType": "DEPOSIT_STATUS_UPDATE",
+#   "notificationId": "191075e2-7fd9-603f-4787-793d69db2d33",
+#   "creationTimestamp": "2025-10-14 13:31:41",
+#   "signature": "187d8a06dbac14d8446ce51e8279644e38f77280af2d617cf2ff32b2ad5ab529",
+#   "data": {
+#     "virtualAccountNumber": "814724398380588",
+#     "partnerVirtualAccountReference": "ORDER_20251014_011001",
+#     "depositId": "81e860b8-af0e-a1d4-0288-4bf75da47f29",
+#     "depositAmount": "5544.00",
+#     "memo": "dsgpay",
+#     "depositingBank": "KOOKMIN",
+#     "status": "DEPOSITED"
+#   }
+# }

@@ -1,0 +1,13 @@
+@baseUrl = http://localhost:3000
+# @baseUrl = https://stage-partner-kr-galaxia-api.dollarsmart.co
+@api_prefix = /api/v1
+@endpoint_url = {{baseUrl}}{{api_prefix}}
+
+@auth = Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJjb3JwSWQiOiJkc2ciLCJlbWFpbCI6ImVtYWlsIiwicm9sZSI6ImFkbWluIiwic2VjcmV0IjoiQUJDRDEyMzQiLCJpYXQiOjE2NzAzODU0NjZ9.UKXZ9VGNxlgkK0Jc-CjcOlrOMDz7Q14bXtnLCcnWvFQ
+
+### /protected
+GET {{endpoint_url}}/protected
+Content-Type: application/json
+# Authorization: {{auth}}
+
+{ "name": "John Doe", "email": "john.doe@example.com" }

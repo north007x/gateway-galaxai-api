@@ -1,0 +1,16 @@
+@baseUrl = http://localhost:3000
+# @baseUrl = https://stage-partner-kr-galaxia-api.dollarsmart.co
+@api_prefix = /api/v1
+
+@endpoint_url = {{baseUrl}}{{api_prefix}}
+
+### /api/v1/error-test
+GET {{endpoint_url}}/error-test
+
+### /api/v1/unauthorized-test
+GET {{endpoint_url}}/unauthorized-test
+Content-Type: application/json
+
+### /api/v1/docs
+GET {{endpoint_url}}/docs
+Content-Type: application/json
