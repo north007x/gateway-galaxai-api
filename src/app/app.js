@@ -1,13 +1,12 @@
 // @ts-check
 import express, { json, urlencoded, text } from "express";
 
-import { securityMiddleware } from "./middlewares/security.js";
-
 import {
-  Errors,
   globalErrorHandler,
   handleNotFound,
 } from "./errors/global-error-handler.js";
+import { httpLogger } from "./middlewares/logger.js";
+import { securityMiddleware } from "./middlewares/security.js";
 import { requestId } from "./middlewares/requestId.js";
 
 /**
@@ -23,6 +22,7 @@ const configureApp = () => {
   app.use(text({ type: "text/plain" }));
 
   app.use(...securityMiddleware);
+  app.use(httpLogger)
 
   app.get("/", (req, res) => {
     res.status(200).json({ ok: 1, message: "Welcome to the API!" });

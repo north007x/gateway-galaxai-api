@@ -1,7 +1,8 @@
 // @ts-check
 import pinoHttp from "pino-http";
-import { logger } from "../../helpers/logger";
 import { randomUUID } from "node:crypto"; // Native, faster, no dependencies
+
+import { logger } from "../../helpers/logger.js";
 
 const IGNORED_PATHS = [
   /^\/$/, // API Root
