@@ -5,7 +5,7 @@
 @endpoint_url = {{baseUrl}}{{api_prefix}}
 
 ### /api/v1/error-test
-GET {{endpoint_url}}/error-test
+GET {{endpoint_url}}/
 
 ### /api/v1/unauthorized-test
 GET {{endpoint_url}}/unauthorized-test

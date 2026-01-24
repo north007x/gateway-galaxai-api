@@ -13,3 +13,21 @@ export const securityMiddleware = [
     message: { success: false, message: "Too many requests, try again later." },
   }),
 ];
+
+/**
+ * @typedef {import('express').Request} Request
+ * @typedef {import('express').Response} Response
+ * @typedef {import('express').NextFunction} NextFunction
+ */
+
+/**
+ * Express middleware to set 'Cache-Control: no-store' header.
+ * @param {Request} req - The Express request object.
+ * @param {Response} res - The Express response object.
+ * @param {NextFunction} next - The Express next middleware function.
+ * @returns {void}
+ */
+export const setNoCache = (req, res, next) => {
+  res.set("Cache-Control", "no-store");
+  next();
+};
