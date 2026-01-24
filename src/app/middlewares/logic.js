@@ -1,6 +1,12 @@
 // @ts-check
 
 /**
+ * @typedef {import('express').Request & { id?: string }} RequestWithId
+ * @typedef {import('express').Response} Response
+ * @typedef {import('express').NextFunction} NextFunction
+ */
+
+/**
  * @template T
  * @param {(req: import("express").Request, res: import("express").Response, next: import("express").NextFunction) => Promise<T>} fn
  * @returns {import("express").RequestHandler}
@@ -10,20 +16,24 @@ export const effect = (fn) => (req, res, next) => {
 };
 
 /**
+ * Standard API response sender
+ *
  * @template T
- * @param {import("express").Response} res
+ * @param {Response} res
  * @param {number} status
- * @param {T} data
+ * @param {T | null | undefined} data
  * @param {string} [message="OK"]
  * @param {{ code?: string, message?: string }} [error]
- * @returns {void}
  */
 export const sendRes = (res, status, data, message = "OK", error) => {
+  /** @type {RequestWithId | undefined} */
+  const req = res.req;
+
   res.status(status).json({
     success: status < 400,
     message,
-    ...(data !== undefined && { data }),
+    ...(data !== undefined && data !== null && { data }),
     ...(error && { error }),
-    // traceId: res.req?.id,
+    traceId: req?.id,
   });
 };
