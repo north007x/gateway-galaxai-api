@@ -1,5 +1,5 @@
 @baseUrl = http://localhost:3000
-# @baseUrl = https://stage-partner-kr-galaxia-api.dollarsmart.co
+# @baseUrl = https://stage-partner-kr-crossbee-api.dollarsmart.co
 @api_prefix = /api/v1
 @endpoint_url = {{baseUrl}}{{api_prefix}}
 

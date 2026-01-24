@@ -4,7 +4,7 @@ import debug from "./debug.js";
 import { client } from "../config/env.js";
 import {
   BadRequestError,
-  CustomError,
+  AppError,
   UnauthorizedError,
 } from "../app/middleware/errorHandler.js";
 
@@ -110,8 +110,8 @@ const handleError = (error) => {
     throw new UnauthorizedError(errorObj.message);
   } // Add more mappings...
 
-  // Default: Throw generic CustomError
-  throw new CustomError(
+  // Default: Throw generic AppError
+  throw new AppError(
     errorObj.message,
     errorObj.status || 500,
     errorObj.data

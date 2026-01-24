@@ -3,9 +3,9 @@ import crypto from "crypto";
 import { v4 as uuidv4 } from "uuid";
 
 import { client } from "../config/env.js";
-import createDebugger from "../helpers/debug.js";
+import { createLogger } from "../helpers/logger.js";
 
-const logger = createDebugger("api:signature");
+const logger = createLogger("api:signature");
 
 /**
  * @typedef {'GET' | 'POST'} RequestMethod
@@ -50,7 +50,7 @@ export function signRequest(data, method = "POST") {
  * @returns {boolean} True if the signature is valid, false otherwise
  */
 export function verifyCallbacksSignature(data) {
-  logger.info("Signature:", JSON.stringify(data));
+  logger.trace("Signature: " + JSON.stringify(data));
   const { notificationType, notificationId, creationTimestamp, signature } =
     data;
   const secret = client?.client_secret;

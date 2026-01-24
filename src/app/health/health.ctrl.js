@@ -3,6 +3,7 @@
 import { sendRes } from "../middlewares/logic.js";
 import { checkDatabase } from "./health.lib.js";
 import db from "../../lib/db.js";
+import { Errors } from "../errors/global-error-handler.js";
 
 /**
  * @typedef {import('express').Request} Request
@@ -43,11 +44,7 @@ export const healthCheck = async (req, res, next) => {
 
   if (!isHealthy) {
     req.log?.error(statusInfo, "SYSTEM_UNHEALTHY_ALERT");
-
-    res.status(503).json({
-      success: false,
-      ...statusInfo,
-    });
+    next(Errors.serviceUnavailable(statusInfo));
     return;
   }
 

@@ -91,4 +91,15 @@ export const Errors = {
     }),
 
   internal: () => new AppError(500, "Internal server error", "INTERNAL_ERROR"),
+
+  /**
+   * @param {unknown=} error
+   */
+  serviceUnavailable: (error) =>
+    new AppError(503, "Service unavailable", "SERVICE_UNAVAILABLE", error),
+  /**
+   * @param {string=} service
+   */
+  timeout: (service) =>
+    new AppError(504, "Request timeout", "TIMEOUT", { service }),
 };
