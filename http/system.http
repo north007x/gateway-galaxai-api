@@ -1,0 +1,15 @@
+### Root
+GET http://localhost:3000/
+
+### Health
+GET http://localhost:3000/health
+# Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiYWRtaW4iOnRydWUsImlhdCI6MTUxNjIzOTAyMn0.KMUFsIDTnFmyG3nMiGM6H9FNFUROf3wh7SmqJp-QV30
+
+### Docs
+GET http://localhost:3000/docs
+
+### Docs
+GET http://localhost:3000/api/v1/docs
+
+### Docs
+GET http://localhost:3000/api/v1

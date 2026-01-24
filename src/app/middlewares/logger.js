@@ -6,7 +6,7 @@ import { logger } from "../../helpers/logger.js";
 
 const IGNORED_PATHS = [
   /^\/$/, // API Root
-  /\/health/, // Liveness probes
+  // /\/health/, // Liveness probes
   /^\/livez/, // K8s Liveness
   /^\/readyz/, // K8s Readiness
   /^\/favicon\.ico/, // Browser noise
