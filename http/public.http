@@ -23,7 +23,7 @@ POST {{endpoint_url}}/callbacks
 Content-Type: text/plain;charset=UTF-8
 
 {
-  "notificationType": "DEPOSIT_STATUS_UPDATEs",
+  "notificationType": "DEPOSIT_STATUS_UPDATE",
   "notificationId": "6b8a8df3-7fc9-b264-053b-2a1f136f589c",
   "creationTimestamp": "2025-10-15 11:00:00",
   "signature": "a8525384903242c5f3036a373146c5ccc022b8cba93c51c4fdfa6248deb8279c",

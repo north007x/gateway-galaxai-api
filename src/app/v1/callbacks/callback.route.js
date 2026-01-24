@@ -8,7 +8,7 @@ import callbacksController from "./callbacks.ctrl.js";
 
 const router = Router();
 
-router.get("/callbacks", (_, res) => sendRes(res, 200, { ok: 1 }));
+router.get("/", (_, res) => sendRes(res, 200, { ok: 1 }));
 router.post("/", verifyPayload, callbacksController);
 
 export default router;
