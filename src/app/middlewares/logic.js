@@ -1,15 +1,16 @@
 // @ts-check
 
 /**
- * @typedef {import('express').Request & { id?: string }} RequestWithId
+ * @typedef {import('express').Request} Request
  * @typedef {import('express').Response} Response
  * @typedef {import('express').NextFunction} NextFunction
+ * @typedef {import('express').RequestHandler} RequestHandler
  */
 
 /**
  * @template T
- * @param {(req: import("express").Request, res: import("express").Response, next: import("express").NextFunction) => Promise<T>} fn
- * @returns {import("express").RequestHandler}
+ * @param {(req: Request, res: Response, next: NextFunction) => Promise<T>} fn
+ * @returns {RequestHandler}
  */
 export const effect = (fn) => (req, res, next) => {
   Promise.resolve(fn(req, res, next)).catch(next);
@@ -26,7 +27,7 @@ export const effect = (fn) => (req, res, next) => {
  * @param {{ code?: string, message?: string }} [error]
  */
 export const sendRes = (res, status, data, message = "OK", error) => {
-  /** @type {RequestWithId | undefined} */
+  /** @type {Request & { id?: string }} */
   const req = res.req;
 
   res.status(status).json({

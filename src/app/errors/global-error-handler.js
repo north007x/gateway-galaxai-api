@@ -4,6 +4,8 @@
  * @typedef {import('express').Request} Request
  * @typedef {import('express').Response} Response
  * @typedef {import('express').NextFunction} NextFunction
+ * @typedef {import('express').RequestHandler} RequestHandler
+ * @typedef {import('express').ErrorRequestHandler} ErrorRequestHandler
  */
 
 import { sendRes } from "../middlewares/logic.js";
@@ -11,7 +13,7 @@ import { AppError } from "./app-error.js";
 
 /**
  * Global Express error handler
- * @type {import("express").ErrorRequestHandler}
+ * @type {ErrorRequestHandler}
  */
 export const globalErrorHandler = (err, req, res, next) => {
   const status = err?.status ?? 500;
@@ -32,7 +34,7 @@ export const globalErrorHandler = (err, req, res, next) => {
 };
 
 /**
- * @type {import("express").RequestHandler}
+ * @type {RequestHandler}
  * @param {Request} req - The Express request object.
  * @param {Response} res - The Express response object.
  * @param {NextFunction} next - The Express next middleware function.
