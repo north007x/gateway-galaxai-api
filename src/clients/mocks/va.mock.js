@@ -1,0 +1,42 @@
+export const va_kyc_onetime_res = {
+  resultCode: "OK",
+  resultMessage: "SUCCESS",
+  data: {
+    partnerCode: "DSG",
+    virtualAccountId: "a5a359e3-b49c-06f4-f2d5-9031a6c77a37",
+    partnerVirtualAccountReference: "MyVirtualAccountReference12345",
+    subMerchantProfileId: "53c816ee-f63f-fb01-6cb2-97822dc0df3d",
+    senderProfileId: "f1f142dd-30aa-f10d-c52f-9a7664751dd5",
+    payerProfileId: null,
+    beneficiaryProfileId: "53c816ee-f63f-fb01-6cb2-97822dc0df3d",
+    status: "OPEN",
+    virtualAccountNumber: "822983950581642",
+    bankCode: "KOOKMIN",
+    bankName: "Kookmin Bank",
+    bankNameKo: "KB국민은행",
+    virtualAccountType: "KYC_ONE_TIME",
+    minAmount: null,
+    maxAmount: null,
+    fixedAmount: null,
+    purposeCode: "E_COMMERCE",
+    registrationTimestamp: "2025-10-06 13:11:58",
+    openingTimestamp: null,
+    expirationTimestamp: "2025-10-06 15:11:58",
+    updateTimestamp: "2025-10-06 13:11:58",
+    closingTimestamp: null,
+    senderBankAccountId: "49ed0788-b283-0895-cca4-98c82ebdeadb",
+    closingAmountReceived: null,
+    closingDepositId: null,
+    virtualAccountHolderName: "SHINHAN",
+    expectedMemo: null,
+  },
+  paging: null,
+};
+
+export const va_kyc_onetime_dup_res = {
+  resultCode: "VIRTUAL_ACCOUNT_NOT_AVAILABLE",
+  resultMessage:
+    "Virtual account not available, you may want to try with another bank[Virtual Account not available or already assigned.]",
+  data: null,
+  paging: null,
+};

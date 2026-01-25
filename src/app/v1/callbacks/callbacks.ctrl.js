@@ -66,9 +66,10 @@ const callbacksController = async (req, res, next) => {
           `Unknown notificationType: ${payload?.notificationId || "N/A"}`,
         );
         next(
-          Errors.badRequest(
-            `Unknown notificationType: ${payload.notificationId}`,
-          ),
+          Errors.badRequest({
+            code: "VALIDATION_ERROR",
+            notificationId: "Unknown notificationType",
+          }),
         );
         return;
     }
@@ -79,7 +80,7 @@ const callbacksController = async (req, res, next) => {
     }
     logger.error("Callbacks failed:" + error);
     next(Errors.internal());
-    return
+    return;
   }
 };
 

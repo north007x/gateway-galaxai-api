@@ -33,7 +33,12 @@ export const verifyPayload = (req, res, next) => {
       body = JSON.parse(body);
     } catch (err) {
       logger.error("Invalid JSON.");
-      return next(Errors.badRequest("Invalid JSON."));
+      return next(
+        Errors.badRequest({
+          code: "VALIDATION_ERROR",
+          message: "Invalid JSON.",
+        }),
+      );
     }
   }
 
@@ -42,7 +47,12 @@ export const verifyPayload = (req, res, next) => {
 
     if (!valid) {
       logger.error("Invalid signature.");
-      return next(Errors.badRequest("Invalid signature."));
+      return next(
+        Errors.badRequest({
+          code: "VALIDATION_ERROR",
+          message: "Invalid signature.",
+        }),
+      );
     }
 
     req.body = body;
@@ -51,7 +61,12 @@ export const verifyPayload = (req, res, next) => {
     if (error instanceof Error) {
       logger.error("Signature verification failed: " + error.message);
       if (error.message == "Invalid input parameters.")
-        return next(Errors.badRequest("error.message"));
+        return next(
+          Errors.badRequest({
+            code: "VALIDATION_ERROR",
+            message: "Invalid input parameters.",
+          }),
+        );
       return next(error);
     }
     logger.error("Signature verification failed: " + error);
