@@ -1,13 +1,9 @@
 // @ts-check
-import { BadRequestError } from "../app/middleware/errorHandler.js";
+import { Errors } from "../app/errors/global-error-handler.js";
 import { clientAPI } from "../helpers/request.js";
 import { signRequest } from "../helpers/signature.js";
 
-import {
-  merchant_get,
-  merchant_indv_res,
-  merchant_indv_dup_res,
-} from "./mocks/profile.js.mock.js";
+import { merchant_get, merchant_indv_res } from "./mocks/profile.js.mock.js";
 
 /**
  * @typedef {import('../clients/profile.schema.js').GetMerchantProfileRequest} GetProfileRequest
@@ -36,7 +32,7 @@ import {
  * @returns {Promise<ApiProfileResponse>}
  */
 export const getProfileAPI = async (data) => {
-  if (process.env.NODE_ENV === "development-local") {
+  if (process.env.NODE_ENV === "local") {
     const mockRes = /** @type {ApiProfileResponse} */ (merchant_get);
     return mockRes;
   }
@@ -61,15 +57,15 @@ export const getProfileAPI = async (data) => {
  * @returns {Promise<ApiProfileResponse>}
  */
 export const createIndividualProfileAPI = async (data) => {
-  if (process.env.NODE_ENV === "development-local") {
-    const mockRes = /** @type {object} */ (merchant_indv_dup_res);
+  if (process.env.NODE_ENV === "local") {
+    const mockRes = /** @type {object} */ (merchant_indv_res);
 
     if ("data" in mockRes && mockRes.data != null) {
       return /** @type {ApiProfileResponse} */ (mockRes);
     }
 
     if ("data" in mockRes && mockRes.data == null) {
-      throw new BadRequestError("Request failed with status code 400", mockRes);
+      throw Errors.internal();
     }
   }
 
@@ -100,7 +96,7 @@ export const createIndividualProfileAPI = async (data) => {
  * @returns {Promise<ApiBankProfileResponse>}
  */
 export const createBankProfileAPI = async (data) => {
-  // if (process.env.NODE_ENV === "development-local") {
+  // if (process.env.NODE_ENV === "local") {
   //   const mockRes = /** @type {ApiProfileResponse} */ (merchant_get);
   //   return mockRes;
   // }

@@ -1,3 +1,3 @@
 // @ts-check
-import "./lib/db.js"
-import "./app/server.js"
+import "./lib/db.js";
+import "./app/server.js";

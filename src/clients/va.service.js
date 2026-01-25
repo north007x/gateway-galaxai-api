@@ -29,7 +29,7 @@ import { va_kyc_onetime_res, va_kyc_onetime_dup_res } from "./mocks/va.mock.js";
  * @returns {Promise<ApiVirtualAccountResponse>}
  */
 export const getVirtualAccountAPI = async (data) => {
-  if (process.env.NODE_ENV === "development-local") {
+  if (process.env.NODE_ENV === "local") {
     const mockRes = /** @type {ApiVirtualAccountResponse} */ (
       va_kyc_onetime_res
     );
@@ -56,7 +56,7 @@ export const getVirtualAccountAPI = async (data) => {
  * @returns {Promise<ApiVirtualAccountResponse>}
  */
 export const getVirtualAccountListAPI = async (data) => {
-  if (process.env.NODE_ENV === "development-local") {
+  if (process.env.NODE_ENV === "local") {
     const mockRes = /** @type {ApiVirtualAccountResponse} */ (
       va_kyc_onetime_res
     );
@@ -83,7 +83,7 @@ export const getVirtualAccountListAPI = async (data) => {
  * @returns {Promise<ApiVirtualAccountResponse>}
  */
 export const generateVirtualAccountAPI = async (data) => {
-  if (process.env.NODE_ENV === "development-local") {
+  if (process.env.NODE_ENV === "local") {
     const mockRes = /** @type {object} */ (va_kyc_onetime_dup_res);
 
     if ("data" in mockRes && mockRes.data != null) {

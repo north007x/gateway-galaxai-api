@@ -12,7 +12,7 @@ if (!mongo?.uri || !mongo?.db) {
 /** @type {MongoClient} */
 const client = new MongoClient(mongo.uri);
 
-logger.warn("MongoDB: Retrying connection");
+logger.info("MongoDB: Retrying connection");
 await client.connect();
 logger.info("MongoDB: Connected successfully");
 

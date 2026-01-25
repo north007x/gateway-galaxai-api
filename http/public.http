@@ -23,18 +23,16 @@ POST {{endpoint_url}}/callbacks
 Content-Type: text/plain;charset=UTF-8
 
 {
-  "notificationType": "DEPOSIT_STATUS_UPDATE",
-  "notificationId": "6b8a8df3-7fc9-b264-053b-2a1f136f589c",
-  "creationTimestamp": "2025-10-15 11:00:00",
-  "signature": "a8525384903242c5f3036a373146c5ccc022b8cba93c51c4fdfa6248deb8279c",
+  "notificationType": "MERCHANT_SUBSCRIPTION_STATUS_UPDATE",
+  "notificationId": "8cffbf4e-b92b-d082-ca49-2dfdbdc2c0d0",
+  "creationTimestamp": "2025-09-24 17:19:51",
+  "signature": "9ac0a8c95a725b69e60cae06d26f1c887d3b517db67dfdf94623f6b58d78ea15",
   "data": {
-    "virtualAccountNumber": "814724398380588",
-    "partnerVirtualAccountReference": "ORDER_20251014_011001",
-    "depositId": "81e860b8-af0e-a1d4-0288-4bf75da47f29",
-    "depositAmount": "5544.00",
-    "memo": "dsgpay",
-    "depositingBank": "KOOKMIN",
-    "status": "AVAILABLE"
+    "profileId": "bd3a74a4-8b2b-2681-672c-b42e5925b219",
+    "profileSubscriptionId": "2cde4ec1-7f58-46e8-824c-8440ed57de4d",
+    "serviceCode": "ALL",
+    "status": "APPROVED",
+    "rejectionCode": null
   }
 }
 

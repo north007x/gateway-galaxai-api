@@ -22,7 +22,7 @@ import { signRequest } from "../helpers/signature.js";
  * @returns {Promise<ApiPayoutResponse>}
  */
 export const getAccountHolderNameInfomationAPI = async (data) => {
-  // if (process.env.NODE_ENV === "development-local") {
+  // if (process.env.NODE_ENV === "local") {
   //   const mockRes = /** @type {ApiDepositResponse} */ (va_kyc_onetime_res);
   //   return mockRes;
   // }
@@ -47,7 +47,7 @@ export const getAccountHolderNameInfomationAPI = async (data) => {
  * @returns {Promise<ApiPayoutResponse>}
  */
 export const getPayoutAPI = async (data) => {
-  // if (process.env.NODE_ENV === "development-local") {
+  // if (process.env.NODE_ENV === "local") {
   //   const mockRes = /** @type {ApiDepositResponse} */ (va_kyc_onetime_res);
   //   return mockRes;
   // }
@@ -72,7 +72,7 @@ export const getPayoutAPI = async (data) => {
  * @returns {Promise<ApiPayoutResponse>}
  */
 export const getPayoutListAPI = async (data) => {
-  // if (process.env.NODE_ENV === "development-local") {
+  // if (process.env.NODE_ENV === "local") {
   //   const mockRes = /** @type {ApiDepositResponse} */ (va_kyc_onetime_res);
   //   return mockRes;
   // }
@@ -97,7 +97,7 @@ export const getPayoutListAPI = async (data) => {
  * @returns {Promise<ApiPayoutResponse>}
  */
 export const createPayoutAPI = async (data) => {
-  // if (process.env.NODE_ENV === "development-local") {
+  // if (process.env.NODE_ENV === "local") {
   //   const mockRes = /** @type {ApiDepositResponse} */ (va_kyc_onetime_res);
   //   return mockRes;
   // }

@@ -21,7 +21,7 @@ import { z, ZodError } from "zod";
  */
 const envSchema = z.object({
   NODE_ENV: z
-    .enum(["development", "production", "test", "development-local"], {
+    .enum(["development", "production", "test", "local"], {
       message: "NODE_ENV must be 'development', 'production', or 'test'",
     })
     .default("development"),

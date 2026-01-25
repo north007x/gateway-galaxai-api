@@ -1,14 +1,8 @@
 // @ts-check
 import axios from "axios";
-import debug from "./debug.js";
+import { logger } from "./logger.js";
 import { client } from "../config/env.js";
-import {
-  BadRequestError,
-  AppError,
-  UnauthorizedError,
-} from "../app/middleware/errorHandler.js";
-
-const logger = debug("helpers:request");
+import { Errors } from "../app/errors/global-error-handler.js";
 
 /**
  * Network and HTTP error mapping with equivalent status codes
@@ -89,33 +83,39 @@ const handleResponse = (response) => response.data;
  * @throws {AxiosErrorResponse}
  */
 const handleError = (error) => {
-  const status = error.response?.status ?? errorCodes[error.code]?.statusCode ?? 500;
+  const status =
+    error.response?.status ?? errorCodes[error.code]?.statusCode ?? 500;
 
-  const message = error.code && error.message
-    ? `${error.code}: ${error.message}`
-    : error.message ?? errorCodes[error.code]?.message ?? "Unknown error";
-
-  const errorObj = {
+  const internalError = {
     status,
-    code: error.code || null,
-    message,
-    data: error.response?.data || "No response received",
+    code: error.code ?? "UNKNOWN",
+    message: error.message,
+    response: error.response?.data,
+    url: error.config?.url,
+    method: error.config?.method,
   };
 
-  logger.error(`Error - ${JSON.stringify(errorObj, null, 2)}`);
+  logger.error({ err: internalError }, "UPSTREAM_REQUEST_FAILED");
 
-  if (errorObj.status === 400) {
-    throw new BadRequestError(errorObj.message, errorObj.data);
-  } else if (errorObj.status === 401) {
-    throw new UnauthorizedError(errorObj.message);
-  } // Add more mappings...
+  if (status === 400) {
+    throw Errors.badRequest({
+      code: "UPSTREAM_BAD_REQUEST",
+      message: "Invalid request to upstream service",
+    });
+  }
 
-  // Default: Throw generic AppError
-  throw new AppError(
-    errorObj.message,
-    errorObj.status || 500,
-    errorObj.data
-  );
+  if (status === 401 || status === 403) {
+    throw Errors.unauthorized();
+  }
+
+  if (status >= 500) {
+    throw Errors.upstream("GATEWAY", {
+      status,
+      message: "Upstream service unavailable",
+    });
+  }
+
+  throw Errors.internal();
 };
 
 /**

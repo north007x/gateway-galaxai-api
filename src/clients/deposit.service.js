@@ -23,7 +23,7 @@ import { va_kyc_onetime_res, va_kyc_onetime_dup_res } from "./mocks/va.mock.js";
  * @returns {Promise<ApiDepositResponse>}
  */
 export const getDepositAPI = async (data) => {
-  // if (process.env.NODE_ENV === "development-local") {
+  // if (process.env.NODE_ENV === "local") {
   //   const mockRes = /** @type {ApiDepositResponse} */ (va_kyc_onetime_res);
   //   return mockRes;
   // }
@@ -48,7 +48,7 @@ export const getDepositAPI = async (data) => {
  * @returns {Promise<ApiDepositResponse>}
  */
 export const getDepositListAPI = async (data) => {
-  // if (process.env.NODE_ENV === "development-local") {
+  // if (process.env.NODE_ENV === "local") {
   //   const mockRes = /** @type {ApiDepositResponse} */ (va_kyc_onetime_res);
   //   return mockRes;
   // }
@@ -73,7 +73,7 @@ export const getDepositListAPI = async (data) => {
 //  * @returns {Promise<ApiRefundDepositResponse>}
 //  */
 // export const refundDepositAPI = async (data) => {
-//   if (process.env.NODE_ENV === "development-local") {
+//   if (process.env.NODE_ENV === "local") {
 //     const mockRes = /** @type {object} */ (va_kyc_onetime_dup_res);
 
 //     if ("data" in mockRes && mockRes.data != null) {

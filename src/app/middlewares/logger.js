@@ -3,6 +3,7 @@ import pinoHttp from "pino-http";
 import { randomUUID } from "node:crypto"; // Native, faster, no dependencies
 
 import { logger } from "../../helpers/logger.js";
+import { maskPayload, MASK_RULES } from "../../utils/mask.js";
 
 const IGNORED_PATHS = [
   /^\/$/, // API Root
@@ -61,17 +62,31 @@ export const httpLogger = pinoHttp({
     },
   },
 
-  // PRO LABELS: Success is "COMPLETED", failure is "REJECTED" or "FAILED"
   customSuccessMessage: (req, res) => {
     const s = res.statusCode;
 
     if (s >= 500) return `SERVER: ${req.method} ${req.url} [${s}]`;
     if (s >= 400) return `CLIENT: ${req.method} ${req.url} [${s}]`;
 
-    return `COMPLETED: ${req.method} ${req.url} [${s}]`;
+    return `SUCCESS: ${req.method} ${req.url} [${s}]`;
   },
 
   customErrorMessage: (req, res, err) =>
-    // `CRASHED: ${req.method} ${req.url} - ${err.message}`,
-    `CRASHED: ${req.method} ${req.url} - ${err.message}`,
+    `FAILED: ${req.method} ${req.url} - ${err.message}`,
 });
+
+/**
+ * Log payload safely with masking
+ *
+ * @param {import("pino").Logger} logger
+ * @param {unknown} payload
+ * @param {string} message
+ */
+export const logMaskedPayload = (logger, payload, message) => {
+  logger.info(
+    {
+      payload: maskPayload(payload, MASK_RULES),
+    },
+    message,
+  );
+};

@@ -21,7 +21,7 @@ import { get_COUNTRY_CODE } from "./mocks/codes.mock.js";
  * @returns {Promise<ApiCodeResponse>}
  */
 export const getCodeAPI = async (data) => {
-  if (process.env.NODE_ENV === "development-local") {
+  if (process.env.NODE_ENV === "local") {
     const mockRes = /** @type {ApiCodeResponse} */ (get_COUNTRY_CODE);
     return mockRes;
   }

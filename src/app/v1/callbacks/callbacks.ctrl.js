@@ -3,6 +3,8 @@ import { AppError } from "../../errors/app-error.js";
 import { Errors } from "../../errors/global-error-handler.js";
 import { createLogger } from "../../../helpers/logger.js";
 import { sendRes } from "../../middlewares/logic.js";
+import { logMaskedPayload } from "../../middlewares/logger.js";
+import { initMerchantSubscriptionStatusUpdate } from "./merchant.cb.lib.js";
 
 const logger = createLogger("SERVER");
 
@@ -24,12 +26,12 @@ const logger = createLogger("SERVER");
  */
 const callbacksController = async (req, res, next) => {
   const body = /** @type {CallbackBody} */ (req.body);
-
-  logger.info({ body }, "NOTIFICATION_PAYLOAD");
+  logMaskedPayload(logger, body, "NOTIFICATION_PAYLOAD")
 
   try {
     switch (body.notificationType) {
       case "MERCHANT_SUBSCRIPTION_STATUS_UPDATE":
+        await initMerchantSubscriptionStatusUpdate(body)
         sendRes(res, 200, {
           profileId: body.data.profileId,
           status: body.data.status,
