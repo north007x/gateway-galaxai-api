@@ -20,3 +20,24 @@ export class AppError extends Error {
     Object.setPrototypeOf(this, new.target.prototype);
   }
 }
+
+/**
+ * @typedef {Object} ApiClientErrorResponse
+ * @property {string} resultCode
+ * @property {string} resultMessage
+ * @property {object | null} data
+ * @property {string} paging
+ */
+
+export class ApiClientError extends Error {
+  /**
+   * @param {ApiClientErrorResponse} param
+   */
+  constructor({ resultCode, resultMessage, data, paging }) {
+    super(resultMessage);
+    this.resultCode = resultCode;
+    this.resultMessage = resultMessage;
+    this.data = data ?? null;
+    this.paging = paging ?? "";
+  }
+}

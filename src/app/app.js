@@ -9,9 +9,8 @@ import { httpLogger } from "./middlewares/logger.js";
 import { securityMiddleware } from "./middlewares/security.js";
 import { requestId } from "./middlewares/requestId.js";
 import { createHealthRouter } from "./health/health.route.js";
-import { createV1Router } from "./v1/callbacks/index.js";
+import { createV1Router } from "./v1/index.js";
 import { sendRes } from "./middlewares/logic.js";
-
 
 /**
  * @returns {express.Application} The configured Express application instance.
@@ -28,10 +27,12 @@ const configureApp = () => {
   app.use(...securityMiddleware);
   app.use(httpLogger);
 
-  app.get("/", (req, res) => sendRes(res, 200, { ok: 1, message: "Welcome to the API!" }));
+  app.get("/", (req, res) =>
+    sendRes(res, 200, { ok: 1, message: "Welcome to the API!" }),
+  );
 
   app.use("/health", createHealthRouter());
-  app.use("/api/v1", createV1Router())
+  app.use("/api/v1", createV1Router());
 
   app.use(handleNotFound);
   app.use(globalErrorHandler);
