@@ -2,7 +2,6 @@
 import { createLogger } from "../../../helpers/logger.js";
 import { getProfileAPI } from "../../../clients/profile.service.js";
 import {
-  findMerchant,
   findOneMerchant,
   upsertMerchant,
 } from "../../../models/merchant.model.js";

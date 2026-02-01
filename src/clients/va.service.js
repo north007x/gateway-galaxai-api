@@ -1,5 +1,5 @@
 // @ts-check
-import { BadRequestError } from "../app/middleware/errorHandler.js";
+import { Errors } from "../app/errors/global-error-handler.js";
 import { clientAPI } from "../helpers/request.js";
 import { signRequest } from "../helpers/signature.js";
 
@@ -91,7 +91,7 @@ export const generateVirtualAccountAPI = async (data) => {
     }
 
     if ("data" in mockRes && mockRes.data == null) {
-      throw new BadRequestError("Request failed with status code 400", mockRes);
+      throw Errors.badRequest("Request failed with status code 400");
     }
   }
 
