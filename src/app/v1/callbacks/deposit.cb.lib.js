@@ -30,7 +30,12 @@ export const initDepositStatusUpdate = async (payload) => {
   const {
     notificationType,
     notificationId,
-    data: { depositId, virtualAccountNumber, status },
+    data: {
+      depositId,
+      virtualAccountNumber,
+      status,
+      partnerVirtualAccountReference,
+    },
   } = payload;
 
   if (!["PREPARATION_REQUIRED", "DEPOSITED", "AVAILABLE"].includes(status)) {
@@ -60,6 +65,7 @@ export const initDepositStatusUpdate = async (payload) => {
 
   const va = await findOneDVA({
     virtualAccountNumber,
+    partnerVirtualAccountReference,
   });
 
   const tData = transformCollectionData(va, payload, deposit);
