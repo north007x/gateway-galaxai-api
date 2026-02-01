@@ -9,7 +9,7 @@
 import { Router } from "express";
 
 import { submitPayout, syncPayout, submitAllPayout, syncAllPayout } from "./payout.ctrl.js";
-import { validate } from "../../middleware/validate.js";
+import { validate } from "../../middlewares/validate.js";
 import { SubmitPayoutSchema } from "./payout.schema.js";
 
 const router = Router();

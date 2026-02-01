@@ -1,13 +1,15 @@
 // @ts-check
-import submitDebugger from "../../../helpers/debug.js";
+import { createLogger } from "../../../helpers/logger.js";
+
 import {
   initPayoutInstruction,
   initGetPayoutInstruction,
-} from "../../../libs/payout.lib.js";
+} from "./payout.lib.js";
 import { findOnePayout, findPayout } from "../../../models/payout.model.js";
-import { BadRequestError, CustomError } from "../../middleware/errorHandler.js";
+import { Errors } from "../../errors/global-error-handler.js";
+import { AppError } from "../../errors/app-error.js";
 
-const logger = submitDebugger("api:payout");
+const logger = createLogger("SERVER");
 
 /**
  * @typedef {import('../payout/payout.schema.js').SubmitPayout} SubmitPayout
@@ -22,7 +24,7 @@ const logger = submitDebugger("api:payout");
 export const submitPayout = async (req, res, next) => {
   const body = /** @type {SubmitPayout} */ (req.body);
 
-  logger.log("🔔 submitPayout received:", body);
+  logger.info("submitPayout received: " + body);
 
   try {
     const payment = await findOnePayout(
@@ -31,21 +33,21 @@ export const submitPayout = async (req, res, next) => {
         projection: {
           _id: 1,
         },
-      }
+      },
     );
-    if (!payment) throw new BadRequestError("Transaction not found.");
+    if (!payment) throw Errors.badRequest("Transaction not found.");
 
     const payout = await initPayoutInstruction(body);
-    if (!payout) throw new CustomError("Payout creation failed.", 500);
+    if (!payout) throw Errors.internal();
 
     res.status(200).json(payout);
   } catch (error) {
-    if (error instanceof CustomError) {
-      logger.error("submitPayout failed:", error.message);
+    if (error instanceof AppError) {
+      logger.error("submitPayout failed:" + error.message);
       return next(error);
     }
-    logger.error("submitPayout failed:", error);
-    res.status(500).json({ ok: 0, error: "Internal Server Error" });
+    logger.error("submitPayout failed: " + error);
+    next(Errors.internal());
   }
 };
 
@@ -58,7 +60,7 @@ export const submitPayout = async (req, res, next) => {
 export const syncPayout = async (req, res, next) => {
   const body = /** @type {SubmitPayout} */ (req.body);
 
-  logger.log("🔔 syncPayout received:", body);
+  logger.info("syncPayout received: " + body);
 
   try {
     const payment = await findOnePayout(
@@ -67,21 +69,21 @@ export const syncPayout = async (req, res, next) => {
         projection: {
           _id: 1,
         },
-      }
+      },
     );
-    if (!payment) throw new BadRequestError("Transaction not found.");
+    if (!payment) throw Errors.badRequest("Transaction not found.");
 
     const payout = await initGetPayoutInstruction(body);
-    if (!payout) throw new CustomError("Payout update failed.", 500);
+    if (!payout) throw Errors.internal();
 
     res.status(200).json(payout);
   } catch (error) {
-    if (error instanceof CustomError) {
-      logger.error("syncPayout failed:", error.message);
+    if (error instanceof AppError) {
+      logger.error("syncPayout failed: " + error.message);
       return next(error);
     }
-    logger.error("syncPayout failed:", error);
-    res.status(500).json({ ok: 0, error: "Internal Server Error" });
+    logger.error("syncPayout failed: " + error);
+    next(Errors.internal());
   }
 };
 
@@ -92,7 +94,7 @@ export const syncPayout = async (req, res, next) => {
  * @param {import('express').NextFunction} next
  */
 export const submitAllPayout = async (req, res, next) => {
-  logger.log("🔔 submitAllPayout time:", new Date().toLocaleString);
+  logger.info("submitAllPayout time: " + new Date().toLocaleString);
   try {
     const object = await findPayout(
       {
@@ -120,7 +122,7 @@ export const submitAllPayout = async (req, res, next) => {
         projection: {
           _id: 1,
         },
-      }
+      },
     );
 
     let total = object?.length;
@@ -161,7 +163,7 @@ export const submitAllPayout = async (req, res, next) => {
  * @param {import('express').NextFunction} next
  */
 export const syncAllPayout = async (req, res, next) => {
-  logger.log("🔔 syncAllPayout time:", new Date().toLocaleString);
+  logger.info("syncAllPayout time: " + new Date().toLocaleString);
   try {
     const object = await findPayout(
       {
@@ -189,7 +191,7 @@ export const syncAllPayout = async (req, res, next) => {
         projection: {
           _id: 1,
         },
-      }
+      },
     );
 
     let total = object?.length;

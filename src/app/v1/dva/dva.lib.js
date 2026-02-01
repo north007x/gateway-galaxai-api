@@ -18,7 +18,6 @@ const logger = createLogger("SERVER");
  * @typedef {import('../../../clients/va.service.js').ApiVirtualAccountResponse} ApiVirtualAccountResponse
  * @typedef {import('../../../clients/va.service.js').AlreadyRegisteredResponse} AlreadyRegisteredResponse
  * @typedef {import('../../../models/merchant.model.js').MerchantDocument} MerchantDocument
- * @typedef {import('../../../models/sender.model.js').SenderDocument} SenderDocument
  * @typedef {import('../../../models/dva.model.js').DVADocument} DVADocument
  */
 
