@@ -1,5 +1,5 @@
 // @ts-check
-import { BadRequestError } from "../app/middleware/errorHandler.js";
+import { Errors } from "../app/errors/global-error-handler.js";
 import { clientAPI } from "../helpers/request.js";
 import { signRequest } from "../helpers/signature.js";
 
